@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_soft_gradient"
+        android:alpha="0.4" />
+
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:paddingHorizontal="20dp">
+
+        <TextView
+            android:id="@+id/addOrderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:fontFamily="@font/comfortaa_bold"
+            android:text="Запись"
+            android:textColor="#4A4446"
+            android:textSize="24sp" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/bottomNavigation"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="40dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="30dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#E4E2F3"
+                app:strokeWidth="1dp"
+                app:strokeColor="#D1CDDE">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Выберите дату"
+                        app:boxStrokeColor="#F6C1D4"
+                        app:hintTextColor="#A5949A"
+                        app:boxCornerRadiusTopStart="20dp"
+                        app:boxCornerRadiusTopEnd="20dp"
+                        app:boxCornerRadiusBottomEnd="20dp"
+                        app:boxCornerRadiusBottomStart="20dp"
+                        app:startIconDrawable="@drawable/ic_calendar_gray"
+                        app:startIconTint="#F6C1D4">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/dateInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/comfortaa_semibold"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:textColor="#4A4446"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/timeSlotsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:layout_marginStart="8dp"
+                android:text="Доступное время"
+                android:textColor="#4A4446"
+                android:fontFamily="@font/comfortaa_bold"
+                android:textSize="18sp"/>
+
+            <LinearLayout
+                android:id="@+id/timeSlotsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:padding="4dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:layout_marginStart="8dp"
+                android:text="Выбранные услуги"
+                android:textColor="#4A4446"
+                android:fontFamily="@font/comfortaa_bold"
+                android:textSize="18sp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="30dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:strokeColor="#D1CDDE"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:id="@+id/selectedServicesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:divider="@drawable/divider"
+                    android:showDividers="middle"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="32dp"
+                android:paddingHorizontal="8dp">
+
+                <TextView
+                    android:id="@+id/totalPriceView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Итого: 0 ₽"
+                    android:textColor="#F6C1D4"
+                    android:textSize="26sp"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:gravity="end"/>
+
+                <TextView
+                    android:id="@+id/commentTotalPriceView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/comfortaa"
+                    android:gravity="end"
+                    android:text="*оплата производится через терминал в салоне"
+                    android:textColor="#A5949A"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="32dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bookButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Подтвердить запись"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    app:backgroundTint="#F6C1D4"
+                    app:cornerRadius="30dp"
+                    app:elevation="2dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clearServicesButton"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Очистить список"
+                    android:fontFamily="@font/comfortaa_semibold"
+                    android:textColor="#A5949A"
+                    android:textAllCaps="false"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="20dp"
+        app:cardCornerRadius="30dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/homeButton"
+                style="@style/BottomNavText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableTop="@drawable/ic_home_gray"
+                android:drawablePadding="2dp"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="0dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:text="Главная"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/orderButton"
+                style="@style/BottomNavText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableTop="@drawable/ic_calendar_pink"
+                android:fontFamily="@font/comfortaa_bold"
+                android:text="Запись"
+                android:textColor="#F6C1D4"
+                android:textSize="10sp"
+                app:drawableTint="#F6C1D4" />
+
+            <TextView
+                android:id="@+id/favButton"
+                style="@style/BottomNavText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableTop="@drawable/ic_favorite_gray"
+                android:fontFamily="@font/comfortaa_semibold"
+                android:text="Избранное"
+                android:textColor="#BDB8BA"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/accountButton"
+                style="@style/BottomNavText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableTop="@drawable/ic_user_gray"
+                android:fontFamily="@font/comfortaa_semibold"
+                android:text="Профиль"
+                android:textColor="#BDB8BA"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</RelativeLayout>

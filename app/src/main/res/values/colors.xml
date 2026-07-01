@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="blue">#2260FF</color>
+    <color name="light_blue">#CAD6FF</color>
+    <color name="light_blue_transparent">#66AACDFF</color>
+    <color name="dark_blue">#002DA1</color>
+    <color name="light_steel_blue">#D2DFFF</color>
+    <color name="light_steel_blue_t">#ECF1FF</color>
+    <color name="grey">#6C7385</color>
+    <color name="grey_blue">#A9BCFE</color>
+
+    <color name="blue_light">#80CAD6FF</color>
+    <color name="blue_dark">#1A4FCB</color>
+
+    <color name="light_background">#F5F5F5</color>
+
+    <color name="pink_accent">#B3599A</color>
+    <color name="pink_dark">#8A4575</color>
+    <color name="grey_text_beauty">#666666</color>
+    <color name="light_pink">#F6C1D4</color>
+    <color name="very_light_pink">#FFE9F1</color>
+
+    <color name="bottom_nav_bg">#FFFFFF</color>
+
+</resources>

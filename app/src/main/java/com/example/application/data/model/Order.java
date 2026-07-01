@@ -1,0 +1,166 @@
+package com.example.application.data.model;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Order {
+    private int idOrder;
+    private String carModel;
+    private String carBrand;
+    private String orderDate;
+    private String orderTime;
+    private String services;
+    private double price;
+    private Status status;
+    private String comment;
+    private int id;
+
+    public Order(int idOrder, String carModel, String carBrand, String orderDate, String orderTime, String services, double price, Status status, String comment, int id) {
+        this.idOrder = idOrder;
+        this.carModel = carModel;
+        this.carBrand = carBrand;
+        this.orderDate = orderDate;
+        this.orderTime = orderTime;
+        this.services = services;
+        this.price = price;
+        this.status = status;
+        this.comment = comment;
+        this.id = id;
+    }
+
+    public int getIdOrder() {
+        return idOrder;
+    }
+
+    public void setIdOrder(int idOrder) {
+        this.idOrder = idOrder;
+    }
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getCarModel() {
+        return carModel;
+    }
+
+    public void setCarModel(String carModel) {
+        this.carModel = carModel;
+    }
+    public String getCarBrand() {
+        return carBrand;
+    }
+
+    public void setCarBrand(String carBrand) {
+        this.carBrand = carBrand;
+    }
+    public String getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(String orderDate) {
+        this.orderDate = orderDate;
+    }
+
+    public String getOrderTime() {
+        return orderTime;
+    }
+
+    public void setOrderTime(String orderTime) {
+        this.orderTime = orderTime;
+    }
+
+    public String getServices() {
+        return services;
+    }
+
+    public void setServices(String services) {
+        this.services = services;
+    }
+
+    public String getComment() {return comment;}
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public enum Status {
+        CREATED("created", "Создан"),
+        WAITING("waiting", "Вас ожидают"),
+        IN_PROGRESS("in_progress", "Выполняется"),
+        FINISHED("finished", "Завершено");
+
+        private final String serverValue;
+        private final String displayName;
+
+        Status(String serverValue, String displayName) {
+            this.serverValue = serverValue;
+            this.displayName = displayName;
+        }
+
+        public String getServerValue() {
+            return serverValue;
+        }
+
+        public String getDisplayName() {
+            return displayName;
+        }
+
+        public static Status fromString(String value) {
+            for (Status status : Status.values()) {
+                if (status.serverValue.equalsIgnoreCase(value)) {
+                    return status;
+                }
+            }
+            // Маппинг старых статусов, если они остались в БД
+            if ("accepted".equalsIgnoreCase(value)) return WAITING;
+            if ("completed".equalsIgnoreCase(value) || "canceled".equalsIgnoreCase(value)) return FINISHED;
+
+            return CREATED; // Значение по умолчанию
+        }
+    }
+    public static List<Order> fromJsonArray(JSONArray jsonArray) {
+        List<Order> orders = new ArrayList<>();
+        try {
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject obj = jsonArray.getJSONObject(i);
+                orders.add(new Order(
+                        obj.getInt("id_order"),
+                        obj.getString("car_model"),
+                        obj.getString("car_brand"),
+                        obj.getString("order_date"),
+                        obj.getString("order_time"),
+                        obj.getString("services"),
+                        obj.getDouble("total_price"),
+                        Status.fromString(obj.getString("status")),
+                        obj.optString("comment", ""),
+                        obj.getInt("id")
+                ));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return orders;
+    }
+}

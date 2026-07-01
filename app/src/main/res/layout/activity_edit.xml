@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Мягкий фон -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:background="#F5DBE4"
+        android:alpha="0.5" />
+
+    <!-- Header -->
+    <ImageView
+        android:id="@+id/backArrow"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"
+        android:padding="10dp"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="#A5949A"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingHorizontal="28dp"
+        android:gravity="center_horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/avatarCard"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="55dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#FFFFFF"
+            app:strokeWidth="4dp">
+
+            <ImageView
+                android:id="@+id/profileImageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_placeholder" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/uploadImageButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/comfortaa_bold"
+            android:text="Сменить фото"
+            android:textAllCaps="false"
+            android:textColor="#F6C1D4"
+            app:icon="@drawable/ic_edit"
+            app:iconTint="#F6C1D4" />
+
+    </LinearLayout>
+
+    <!-- Контент -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerLayout"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="40dp">
+
+            <!-- Карточка с полями -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="32dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FAF9FF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <EditText
+                        android:id="@+id/usernameEditText"
+                        style="@style/CustomEditTextStyle"
+                        android:hint="Имя пользователя"
+                        android:drawableStart="@drawable/ic_user_pink"
+                        app:tint="#F6C1D4"
+                        android:drawablePadding="12dp" />
+
+                    <View style="@style/DividerStyle"
+                        android:layout_marginVertical="16dp"/>
+
+                    <EditText
+                        android:id="@+id/emailEditText"
+                        style="@style/CustomEditTextStyle"
+                        android:hint="Email"
+                        android:drawableStart="@drawable/ic_mail"
+                        android:drawablePadding="12dp" />
+
+                    <View style="@style/DividerStyle"
+                        android:layout_marginVertical="16dp"/>
+
+                    <EditText
+                        android:id="@+id/birthDateEditText"
+                        style="@style/CustomEditTextStyle"
+                        android:hint="Дата рождения"
+                        android:drawableStart="@drawable/ic_calendar_pink"
+                        app:tint="#F6C1D4"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:drawablePadding="12dp" />
+
+                    <View style="@style/DividerStyle"
+                        android:layout_marginVertical="16dp"/>
+
+                    <EditText
+                        android:id="@+id/phoneNumberEditText"
+                        style="@style/CustomEditTextStyle"
+                        android:hint="Телефон"
+                        android:drawableStart="@drawable/ic_phone"
+                        android:drawablePadding="12dp"
+                        android:inputType="phone" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Кнопка сохранить -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="Сохранить изменения"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:fontFamily="@font/comfortaa_bold"
+                app:backgroundTint="#F6C1D4"
+                app:cornerRadius="20dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>
